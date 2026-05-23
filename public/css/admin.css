@@ -1,0 +1,156 @@
+ body {
+            margin: 0;
+            background: #f4f6f9;
+            font-family: 'Segoe UI';
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #1e293b;
+            color: white;
+            position: fixed;
+            padding: 20px;
+        }
+
+        .sidebar h4 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            color: #cbd5e1;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: #334155;
+            color: white;
+        }
+
+        .content {
+            margin-left: 150px;
+            padding: 20px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .demande-box {
+            background: #eef2f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn-sm {
+            margin-right: 5px;
+        }
+        .footer{
+    margin-left:240px;
+    background:#1e293b;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+/* زر Valider */
+.btn-success{
+    background:#22c55e !important;   /* أخضر فاتح */
+    border:none;
+}
+
+.btn-success:hover{
+    background:#c6f0d5 !important;   /* أخضر أغمق */
+}
+
+/* زر Refuser */
+.btn-danger{
+    background:#c29494 !important;   /* أحمر فاتح */
+    border:none;
+}
+
+.btn-danger:hover{
+    background:#d49d9d !important;   /* أحمر أغمق */
+}
+.dashboard-grid{
+    display:flex;
+    gap:20px;
+}
+
+.card{
+    flex:1;
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    text-align:center;
+}
+.upload-box{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.custom-file-upload{
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.custom-file-upload:hover{
+    background:#1d4ed8;
+}
+
+.custom-file-upload input{
+    display:none;
+}
+
+.custom-select{
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.custom-btn{
+    background:#111827;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.custom-btn:hover{
+    background:#374151;
+}
+
+.card.blue{border-left:5px solid #2563eb;}
+.card.orange{border-left:5px solid #f59e0b;}
+.card.green{border-left:5px solid #10b981;}
+
+.status.en_attente{background:#f59e0b;}
+.status.acceptee{background:#10b981;}
+.status.refusee{background:#ef4444;}
