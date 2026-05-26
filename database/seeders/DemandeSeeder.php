@@ -21,7 +21,6 @@ class DemandeSeeder extends Seeder
                     'user_id' => $user->id,
                     'document_id' => $doc->id,
 
-                  
                     'bureau_id' => $doc->bureau_id,
 
                     'statut' => 'en_attente',

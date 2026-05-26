@@ -10,7 +10,6 @@
             background:#f4f6f9;
         }
 
-        /* ===== HEADER ===== */
         .header{
             position:fixed;
             top:0;
@@ -33,7 +32,6 @@
             border:2px solid white;
         }
 
-        /* ===== SIDEBAR ===== */
         .sidebar{
             position:fixed;
             top:60px;
@@ -46,7 +44,6 @@
             z-index:999;
         }
 
-        /* ===== CONTENT ===== */
         .content{
             margin-top:60px;
             margin-left:240px;
@@ -54,7 +51,6 @@
             min-height:calc(100vh - 60px);
         }
 
-        /* ===== FOOTER ===== */
         .footer{
     background:#0f172a;
     color:#cbd5e1;
@@ -87,7 +83,6 @@
     cursor:pointer;
 }
 
-/* القائمة */
 .dropdown{
     display:none;
     position:absolute;

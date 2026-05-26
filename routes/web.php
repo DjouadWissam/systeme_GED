@@ -18,6 +18,7 @@ Route::get('/', function () {
 
 Route::get('/login',[HomeController::class,'loginform'])->name('login');
 Route::post('/login', [HomeController::class, 'authentification'])->name('autlogin');
+Route::post('/logout', [HomeController::class, 'logout'])->name('logout');
 Route::get('/etudiant/dashboard', [etudiantController::class, 'index'])->name('etudiant');
 Route::get('/enseignant/dashboard', [enseignantController::class, 'index'])->name('enseignant.dashboard');
 Route::get('/admin/dashboard', [adminController::class, 'index'])->name('admin.dashboard');
