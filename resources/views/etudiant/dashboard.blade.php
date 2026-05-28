@@ -27,7 +27,7 @@
             <div class="dashboard-grid">
 
                 <div class="card blue">
-                    <h4>Total demandes</h4>
+                    <h4>Total de demandes</h4>
                     <h2>{{ count($demandes) }}</h2>
                 </div>
 
