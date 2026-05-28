@@ -20,7 +20,7 @@ return new class extends Migration
                $table->string('filiere')->nullable();
                 $table->string('specialite')->nullable();
                 $table->string('annee')->nullable();
-             $table->string('annee_universitaire')->nullable();
+           
             $table->enum('role', ['etudiant','enseignant','admin','chef']);
             $table->string('password');
 

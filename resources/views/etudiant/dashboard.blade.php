@@ -86,16 +86,25 @@
 
         <h2>Nouvelle demande</h2>
 
-        <form method="POST" action="{{ route('demande.store') }}">
+       <form method="POST"
+      action="{{ route('demande.store') }}"
+      enctype="multipart/form-data">
             @csrf
 
             <div class="form-group">
                 <label>Choisir un document</label>
-                <select name="document_id">
+               <select name="document_id" id="documentSelect" onchange="toggleCertificat()">
                     @foreach($documents as $doc)
                         <option value="{{ $doc->id }}">{{ $doc->titre }}</option>
                     @endforeach
                 </select>
+                <div id="certificatBox" style="display:none; margin-top:10px;">
+
+    <label>Scanner certificat médical</label>
+
+    <input type="file" name="certificat">
+
+</div>
             </div>
 
             <button class="btn">Envoyer</button>
@@ -158,6 +167,27 @@ function showPage(page, el) {
     });
 
     el.classList.add('active');
+}
+function toggleCertificat(){
+
+    let select =
+        document.getElementById('documentSelect');
+
+    let text =
+        select.options[select.selectedIndex].text;
+
+    let box =
+        document.getElementById('certificatBox');
+
+    if(text.toLowerCase().includes("certificat d'absence")){
+
+    box.style.display = 'block';
+
+}else{
+
+    box.style.display = 'none';
+
+}
 }
 </script>
 

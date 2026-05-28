@@ -210,8 +210,13 @@ Dans le cadre du renforcement de ses acquis pédagogiques, nous vous sollicitons
 <p>
 <b>Période demandée de stage :</b>
 <strong>
-du {{ \Carbon\Carbon::parse($demande->date_debut)->format('d / m / Y') }}
-au {{ \Carbon\Carbon::parse($demande->date_fin)->format('d / m / Y') }}
+@php
+$debut = \Carbon\Carbon::today();
+$fin = $debut->copy()->addMonth();
+@endphp
+
+du {{ $debut->format('d / m / Y') }}
+au {{ $fin->format('d / m / Y') }}
 </strong>
 </p>
 
@@ -233,5 +238,8 @@ En attente de votre réponse, veuillez agréer, Madame/Monsieur le directeur, me
 </tr>
 </table>
 
+<div style="position:absolute; bottom:30px; left:20px;">
+    {!! QrCode::size(70)->generate(url('/documents/'.$demande->document->id)) !!}
+</div>
 </body>
 </html>

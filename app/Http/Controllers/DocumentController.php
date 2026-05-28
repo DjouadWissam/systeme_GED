@@ -14,7 +14,6 @@ public function store(Request $request)
     ]);
 
     $file = $request->file('pdf');
-
     $filename = time().'_'.$file->getClientOriginalName();
 
     $file->move(public_path('documents'), $filename);
@@ -23,10 +22,9 @@ public function store(Request $request)
         'titre' => $request->titre,
         'type' => $request->type,
         'pdf_path' => 'documents/'.$filename,
-        'bureau_id' => session('bureau_id')
+        'bureau_id' => session('bureau_id') ?? 1
     ]);
 
-    return back()->with('success', 'Document ajouté');
-}
+    return back();
 }
 ?>

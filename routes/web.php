@@ -25,11 +25,10 @@ Route::get('/chef/dashboard', [chefController::class, 'index'])->name('chef.dash
 Route::post('/demande', [DemandeController::class, 'store'])->name('demande.store');
 Route::get('/mes-demandes', [DemandeController::class, 'mesDemandes']);
 Route::put('/demande/{id}', [DemandeController::class, 'update'])->name('demande.update');
-
-
 Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
-Route::post('/demande/store', [DemandeController::class, 'store'])->name('demande.store');
-    Route::get('/pdf/{id}', [DemandeController::class, 'generatePDF'])
-    ->name('demande.pdf');
-    Route::get('/generate-pdf/{id}', [AdminController::class,'generatePdf']);
+
+
+Route::get('/pdf/{id}', [DemandeController::class, 'generatePDF']) ->name('demande.pdf'); Route::get('/generate-pdf/{id}', [AdminController::class,'generatePdf']);
 Route::post('/demande/sign/{id}', [DemandeController::class, 'sign']);
+
+ ?>

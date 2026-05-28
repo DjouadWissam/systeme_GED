@@ -8,6 +8,7 @@ class Document extends Model
 {
     public function bureau()
 {
+   
     return $this->belongsTo(Bureau::class);
 }
 protected $fillable = [

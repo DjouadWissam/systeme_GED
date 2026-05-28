@@ -82,8 +82,11 @@
         <div class="card-box">
 
             <h4>Demandes du bureau</h4>
+      @foreach($demandes as $demande)
 
-            @forelse($demandes as $demande)
+
+
+
 
                 <div class="demande-box">
 
@@ -116,7 +119,17 @@
                     <p>
 
                         <b>Statut:</b>
+                       @if($demande->certificat)
 
+                          <a href="{{ asset($demande->certificat) }}"
+                            target="_blank"
+                            class="btn btn-info btn-sm">
+
+                             📎 Voir certificat
+
+                           </a>
+
+                           @endif
                         @if($demande->statut == 'en_attente')
 
                             <span class="badge bg-warning text-dark">
@@ -167,8 +180,7 @@
                                     class="btn btn-danger btn-sm">
 
                                 Refuser
-
-                            </button>
+                                </button>
                             </form>
                         @endif
                     <!-- FLOW PDF -->
@@ -214,37 +226,25 @@
     </div>
 
     <!-- DOCUMENTS -->
-    <div id="documents" style="display:none;">
+   <div id="documents">
 
     <div class="card-box">
 
         <h4>Ajouter Document</h4>
 
-        <<form action="{{ route('documents.store') }}"
+      <form action="{{ route('documents.store') }}"
       method="POST"
       enctype="multipart/form-data">
 
     @csrf
 
-    <input type="text"
-           name="titre"
-           placeholder="Titre document"
-           required>
+    <input type="text" name="titre" required>
 
-    <input type="file"
-           name="pdf"
-           required>
+    <input type="file" name="pdf" required>
 
-    <select name="type">
-
-        <option value="etudiant">
-            Étudiant
-        </option>
-
-        <option value="enseignant">
-            Enseignant
-        </option>
-
+    <select name="type" required>
+        <option value="etudiant">Étudiant</option>
+        <option value="enseignant">Enseignant</option>
     </select>
 
     <button type="submit">
@@ -255,9 +255,6 @@
     </div>
 
 </div>
-
-</div>
-
 <!-- SCRIPT -->
 <script>
 

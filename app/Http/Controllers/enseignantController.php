@@ -21,4 +21,4 @@ class enseignantController extends Controller
 
         return view('enseignant.dashboard', compact('documents','demandes'));
     }
-}
+} 

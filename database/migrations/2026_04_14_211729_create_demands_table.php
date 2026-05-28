@@ -35,6 +35,7 @@ return new class extends Migration
     $table->timestamp('created_pdf')->nullable();
     $table->string('pdf_path')->nullable();
     $table->string('signed_pdf')->nullable();
+    $table->string('certificat')->nullable();
     $table->timestamps();
 });
     }

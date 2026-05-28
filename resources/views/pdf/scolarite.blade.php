@@ -98,7 +98,7 @@ body{
     width:88%;
     margin:auto;
     font-size:18px;
-    line-height:1;
+    line-height:2;
 }
 
 .row{
@@ -310,20 +310,22 @@ Ministère de l’Enseignement Supérieur et de la Recherche Scientifique
 </span>
 
 <span class="value">
-{{ $demande->user->annee_universitaire }}
+{{ date('Y')-1 }} - {{ date('Y') }}
 </span>
 
 </div>
 </div>
 
 <!-- ================= SIGNATURE ================= -->
-
 <div class="signature">
 الإمضاء
 </div>
 
 
 
+<div style="position:absolute; bottom:30px; left:20px;">
+    {!! QrCode::size(70)->generate(url('/documents/'.$demande->document->id)) !!}
+</div>
 
 </body>
 </html>

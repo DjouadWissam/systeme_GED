@@ -23,7 +23,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>"Ingénierie des systémes d'information et du logiciel",
         "annee"=>"licence 3",
-         "annee_universitaire"=>"2025/2026",
         "role" => "etudiant",
         "password" => "134fdghgj68",
         "bureau_id" => null
@@ -40,7 +39,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "enseignant",
         "password" => "lkjdhg4567",
         "bureau_id" => null
@@ -57,7 +55,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "chef",
         "password" => "ha476fjkhk",
         "bureau_id" => 4
@@ -74,7 +71,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "admin",
         "password" => "fjgyfuj",
         "bureau_id" => 1
@@ -89,7 +85,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "admin",
         "password" => "643ghuilkjf",
         "bureau_id" => 3
@@ -104,7 +99,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "admin",
         "password" => "admin",
         "bureau_id" => 2
@@ -119,7 +113,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "admin",
         "password" => "ytre3iuyt",
         "bureau_id" => 2
@@ -134,7 +127,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "admin",
         "password" => "kljtt557",
         "bureau_id" => 1
@@ -149,7 +141,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>null,
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "admin",
         "password" => "123",
         "bureau_id" => 6
@@ -166,7 +157,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>"Ingénierie des systémes d'information et du logiciel",
          "annee"=>"licence 3",
-          "annee_universitaire"=>"2025/2026",
         "role" => "etudiant",
         "password" => "12poiuyt",
         "bureau_id" => null
@@ -181,7 +171,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>"Ingénierie des systémes d'information et du logiciel",
          "annee"=>"licence 3",
-          "annee_universitaire"=>"2025/2026",
         "role" => "etudiant",
         "password" => "oieysfhdk",
         "bureau_id" => null
@@ -198,7 +187,6 @@ class UserSeeder extends Seeder
         "filiere"=>"Informatique",
         "specialite"=>"Ingénierie des systémes d'information et du logiciel",
          "annee"=>null,
-          "annee_universitaire"=>"2025/2026",
         "role" => "enseignant",
         "password" => "zxcvcx",
         "bureau_id" => null
@@ -206,17 +194,16 @@ class UserSeeder extends Seeder
 
     [
         "id" => 3466810,
-        "nom" => "Benali",
-        "prenom" => "Ahmed",
+        "nom" => "Belouahem",
+        "prenom" => "Mohamed",
          "date_naissance"=>"2005/01/21",
         "lieu_naissance"=> "Skikda", 
         "domaine"=> "Mathématiques et Informatique",
         "filiere"=>"Informatique",
         "specialite"=>"Ingénierie des systémes d'information et du logiciel",
          "annee"=>"licence 3",
-         "annee_universitaire"=>"2025/2026",
         "role" => "etudiant",
-        "password" => "ng3jkhrd6",
+        "password" => "fghfhdhgjj",
         "bureau_id" => null
     ]
 
@@ -236,7 +223,7 @@ foreach ($users as $u) {
         'filiere' => $u['filiere'] ?? null,
         'specialite' => $u['specialite'] ?? null,
         'annee' => $u['annee'] ?? null,
-        'annee_universitaire' => $u['annee_universitaire'] ?? null,
+        
 
         'role' => $u['role'],
         'password' => Hash::make($u['password']),

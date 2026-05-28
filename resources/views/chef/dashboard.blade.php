@@ -39,13 +39,14 @@
 
                 <div class="demande-box"
                      style="border:1px solid #ddd; padding:10px; margin-bottom:10px; cursor:pointer;"
-                     onclick="openDetail(
-                        {{ $demande->id }},
-                        '{{ $demande->document->titre ?? '' }}',
-                        '{{ $demande->user->nom ?? '' }}',
-                        '{{ $demande->user->prenom ?? '' }}',
-                        '{{ asset($demande->pdf_path) }}'
-                     )">
+                     onclick='openDetail(
+                      {{ $demande->id }},
+                     @json($demande->document->titre),
+                     @json($demande->user->nom),
+                     @json($demande->user->prenom),
+                     @json(asset($demande->pdf_path))
+                     
+                    )'>
 
                     <p><b>ID:</b> {{ $demande->id }}</p>
                     <p><b>Nom:</b> {{ $demande->user->nom ?? '' }}</p>

@@ -242,7 +242,14 @@ Département SNV
 خلال السنة الجامعية :
 
 <strong>
-{{ $demande->user->annee_universitaire ?? '-' }}
+<br>
+خلال السنة الجامعية :
+
+<strong>
+{{ date('Y')-1 }} - {{ date('Y') }}
+</strong>
+
+</div>
 </strong>
 
 </div>
@@ -262,6 +269,10 @@ Département SNV
 
 <div class="signature">
 رئيس القسم
+</div>
+
+<div style="position:absolute; bottom:30px; left:20px;">
+    {!! QrCode::size(70)->generate(url('/documents/'.$demande->document->id)) !!}
 </div>
 
 </body>

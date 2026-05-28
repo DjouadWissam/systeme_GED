@@ -14,30 +14,42 @@ class DemandeController extends Controller
     // =========================
     // STORE DEMANDE
     // =========================
-    public function store(Request $request)
-    {
-        $request->validate([
-            'document_id' => 'required|exists:documents,id'
-        ]);
+   public function store(Request $request)
+{
+    $request->validate([
+        'document_id' => 'required|exists:documents,id',
+        'certificat' => 'nullable|file|mimes:pdf,jpg,jpeg,png'
+    ]);
 
-        $document = Document::find($request->document_id);
+    $document = Document::find($request->document_id);
 
-        Demande::create([
+    $certificatPath = null;
 
-            'user_id' => session('user_id'),
+    if ($request->hasFile('certificat')) {
 
-            'document_id' => $document->id,
+        $file = $request->file('certificat');
 
-            'bureau_id' => $document->bureau_id,
+        $filename = time().'_'.$file->getClientOriginalName();
 
-            'statut' => 'en_attente'
+        $file->move(public_path('certificats'), $filename);
 
-        ]);
-
-        return redirect()
-            ->back()
-            ->with('success', 'Demande envoyée');
+        $certificatPath = 'certificats/'.$filename;
     }
+
+    Demande::create([
+
+        'user_id' => session('user_id'),
+        'document_id' => $document->id,
+        'bureau_id' => $document->bureau_id,
+        'statut' => 'en_attente',
+
+        // 🔥 هذا هو المهم
+        'certificat' => $certificatPath
+
+    ]);
+
+    return back()->with('success', 'Demande envoyée');
+}
 
     // =========================
     // LISTE DEMANDES
@@ -76,11 +88,12 @@ class DemandeController extends Controller
     // =========================
     public function generatePDF($id)
     {
+        ob_start();
         $demande = Demande::with(
             'user',
             'document'
         )->findOrFail($id);
-
+ 
         if (!$demande->document) {
 
             return back()->with(
@@ -155,10 +168,19 @@ class DemandeController extends Controller
                     'conduite_'.$demande->id.'.pdf';
 
                 break;
+            case "certificat d'absence":
 
+                $html = view(
+                  'pdf.absence',
+                   compact('demande')
+                )->render();
+
+    $fileName =
+        'absence_'.$demande->id.'.pdf';
+
+    break;
             default:
-
-                return back()->with(
+            return back()->with(
                     'error',
                     'Type document inconnu'
                 );
@@ -167,6 +189,7 @@ class DemandeController extends Controller
         // =========================
         // CREATE PDF
         // =========================
+       ob_clean();
         $mpdf->WriteHTML($html);
 
         $filePath = 'pdfs/'.$fileName;
@@ -182,7 +205,6 @@ class DemandeController extends Controller
         $demande->pdf_path = $filePath;
 
         $demande->statut = 'envoye_chef';
-
         $demande->save();
         return back()->with(
             'success',
