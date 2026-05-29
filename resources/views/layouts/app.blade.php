@@ -57,7 +57,7 @@
     text-align:center;
     padding:20px;
     margin-top:40px;
-    margin-left:240px;
+    margin-left:0px;
 }
 
 .footer-text{
