@@ -19,11 +19,11 @@ class User extends Authenticatable
         'domaine',
         'filiere',
         'specialite',
-         'annee',
+        'annee',
         'email',
         'password',
         'role',
-        'bureau_id' // ✅ مهم
+        'bureau_id' 
     ];
 
     protected $hidden = [
@@ -38,7 +38,7 @@ class User extends Authenticatable
         ];
     }
 
-    // ✅ relation مع bureau
+    //relation avec bureau
     public function bureau()
     {
         return $this->belongsTo(Bureau::class);

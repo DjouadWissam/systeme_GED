@@ -1,6 +1,5 @@
 <?php
 namespace App\Http\Controllers;
-use App\Models\Demande;
 use App\Models\Document;
 use Illuminate\Http\Request;
 
@@ -27,4 +26,5 @@ public function store(Request $request)
 
     return back();
 }
+    }
 ?>
